@@ -1,0 +1,6 @@
+{
+  "name": "Kreeda-Ankana",
+  "description": "A digital notice board for village grounds. Book slots, challenge opponents, and track scores for cricket, volleyball, and more.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

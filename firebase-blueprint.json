@@ -1,0 +1,76 @@
+{
+  "entities": {
+    "Team": {
+      "title": "Team",
+      "description": "Details about a sports team",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "captainUid": { "type": "string" },
+        "sport": { "type": "string", "enum": ["Cricket", "Volleyball", "Football", "Other"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "captainUid"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "A scheduled slot on the ground",
+      "type": "object",
+      "properties": {
+        "teamId": { "type": "string" },
+        "startTime": { "type": "string", "format": "date-time" },
+        "endTime": { "type": "string", "format": "date-time" },
+        "sport": { "type": "string" },
+        "bookedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teamId", "startTime", "endTime"]
+    },
+    "Challenge": {
+      "title": "Challenge",
+      "description": "A challenge posted by a team to find opponents",
+      "type": "object",
+      "properties": {
+        "authorTeamId": { "type": "string" },
+        "sport": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["open", "accepted", "completed"] },
+        "acceptedByTeamId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorTeamId", "sport", "message", "status"]
+    },
+    "MatchScore": {
+      "title": "MatchScore",
+      "description": "Result of a completed match",
+      "type": "object",
+      "properties": {
+        "team1Id": { "type": "string" },
+        "team2Id": { "type": "string" },
+        "score1": { "type": "integer" },
+        "score2": { "type": "integer" },
+        "sport": { "type": "string" },
+        "playedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["team1Id", "team2Id", "score1", "score2", "sport"]
+    }
+  },
+  "firestore": {
+    "teams": {
+      "schema": "Team",
+      "description": "Registered teams"
+    },
+    "bookings": {
+      "schema": "Booking",
+      "description": "Ground schedule"
+    },
+    "challenges": {
+      "schema": "Challenge",
+      "description": "Public match challenges"
+    },
+    "scores": {
+      "schema": "MatchScore",
+      "description": "Historical match results"
+    }
+  }
+}
